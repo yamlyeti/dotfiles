@@ -1,0 +1,43 @@
+return {
+	"williamboman/mason.nvim",
+	dependencies = {
+		"williamboman/mason-lspconfig.nvim",
+		"WhoIsSethDaniel/mason-tool-installer.nvim",
+	},
+	config = function()
+		-- import mason
+		local mason = require("mason")
+
+		-- import mason-lspconfig
+		local mason_lspconfig = require("mason-lspconfig")
+		local mason_tool_installer = require("mason-tool-installer")
+
+		-- enable mason and configure icons
+		mason.setup({
+			ui = {
+				icons = {
+					package_installed = "✓",
+					package_pending = "➜",
+					package_uninstalled = "✗",
+				},
+			},
+		})
+
+
+
+		mason_tool_installer.setup({
+			ensure_installed = {
+				"pylint", -- python linter
+				"eslint_d", -- js linter
+				"stylua", --  lua formatter
+				"harper-ls", -- Grammar checker
+				"isort", -- python formatter
+				"black", -- python formatter
+				"vint", --vi
+				"npm-groovy-lint", --groovy
+				"dockerls", --docker
+				"terraformls", --terraform
+			},
+		})
+	end,
+}
